@@ -3,7 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
 const path = require('path');
-// const router = require('./routes');
+const router = require('./routes');
 const notFound = require('./middlewares/notFound');
 
 
@@ -19,8 +19,8 @@ app.use(express.json());
 // log les requêtes HTTP
 app.use(morgan('dev'));
 
-// chercher toutes mes routes sous la route /monapi
-// app.use('/', router);
+//  toutes les routes qui sont enfants de la route parent /myapi
+app.use('/myapi', router);
 //rendre accessible (static) le dossier uploads avec la requéte url
 
 
